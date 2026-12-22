@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#050b17" />
+    <title>Akhi AI</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/marked.umd.js"></script>
+    <script defer src="vendor/purify.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><img src="mark.svg" width="39" height="39" alt="" />Akhi
+        <span>AI</span></strong
+      >
+      <button
+        id="historyBtn"
+        title="Chat history"
+        aria-label="Chat history"
+        data-icon="history"
+      ></button>
+      <button id="fresh" data-icon="plus">New chat</button>
+    </header>
+    <main>
+      <section id="welcome">
+        <canvas aria-hidden="true"></canvas>
+        <h1>How can I <span>help?</span></h1>
+      </section>
+      <section id="chat" aria-label="Conversation" hidden></section>
+      <div id="dock">
+        <div id="notice" role="status"></div>
+        <form id="box">
+          <textarea
+            id="prompt"
+            dir="auto"
+            rows="1"
+            placeholder="Ask Akhi anything..."
+            aria-label="Message Akhi"
+            maxlength="24000"
+          ></textarea>
+          <div class="tools">
+            <button
+              type="button"
+              id="attach"
+              title="Insert a text or code file"
+              aria-label="Insert text file"
+              data-icon="clip"
+            ></button>
+            <input
+              type="file"
+              hidden
+              id="file"
+              accept=".txt,.md,.csv,.json,.py,.css,.js,.html,.java,.cpp,.c,.sql,.ts"
+            />
+            <button type="button" id="mode">
+              <i></i><span>Cloud</span><b data-icon="down"></b>
+            </button>
+            <button
+              id="send"
+              aria-label="Send message"
+              data-icon="arrow"
+            ></button>
+          </div>
+        </form>
+        <nav>
+          <button data-icon="pen" data-prompt="Help me write ">Write</button>
+          <button data-icon="code" data-prompt="Help me code ">Code</button>
+          <button
+            data-icon="book"
+            data-prompt="Explain this in simple terms with an example: "
+          >
+            Learn
+          </button>
+          <button
+            data-icon="idea"
+            data-prompt="Give me five creative ideas for "
+          >
+            Brainstorm
+          </button>
+        </nav>
+      </div>
+    </main>
+    <footer>Akhi can make mistakes. Cloud chats use OpenRouter.</footer>
+    <dialog id="drawer">
+      <div class="row">
+        <h2>Chat history</h2>
+        <button data-icon="x" aria-label="Close"></button>
+      </div>
+      <p>Saved in this browser</p>
+      <div id="list"></div>
+    </dialog>
+    <dialog id="options">
+      <div class="row">
+        <h2>Choose a model</h2>
+        <button data-icon="x" aria-label="Close"></button>
+      </div>
+      <button id="local" class="choice">
+        On device · Qwen 2.5 0.5B<small
+          >Runs in this browser. The first message downloads about 530 MB. Best
+          for short questions.</small
+        >
+      </button>
+      <button class="choice" id="cloud">
+        Cloud · OpenRouter
+        <small
+          >Streams replies from free models. Recent messages are sent to
+          OpenRouter and its providers.</small
+        >
+      </button>
+    </dialog>
+  </body>
+</html>
